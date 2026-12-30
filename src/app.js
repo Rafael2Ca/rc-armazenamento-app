@@ -15,7 +15,7 @@ const { Readable } = require('stream');
 const { pipeline } = require('stream/promises');
 const zlib = require('zlib');
 
-const VERSION = '3.0.2';
+const VERSION = '3.0.3';
 // Porta preferida. Se estiver ocupada (versão antiga ainda aberta, por
 // exemplo), o motor sobe na próxima livre e PORT passa a ser a real —
 // nunca derruba o programa com EADDRINUSE.
@@ -1557,9 +1557,12 @@ function buildLargeFilesElevation(dataDir) {
     "  if (-not (Test-Path $key)) { New-Item -Path $key -Force | Out-Null }",
     "  $reg = [Microsoft.Win32.Registry]::LocalMachine.OpenSubKey('SYSTEM\\CurrentControlSet\\Services\\WebClient\\Parameters', $true)",
     "  if ($null -eq $reg) { throw 'Nao consegui abrir a chave do WebClient no registro.' }",
-    "  $reg.SetValue('FileSizeLimitInBytes', [uint32]4294967295, [Microsoft.Win32.RegistryValueKind]::DWord)",
-    "  $reg.SetValue('SendReceiveTimeoutInSec', [uint32]3600, [Microsoft.Win32.RegistryValueKind]::DWord)",
-    "  $reg.SetValue('BasicAuthLevel', [uint32]2, [Microsoft.Win32.RegistryValueKind]::DWord)",
+    // DWord no .NET é Int32 com sinal: 0xffffffff (máximo do
+    // FileSizeLimitInBytes) grava como [int]-1. [uint32]4294967295
+    // estoura a conversão e o SetValue recusa (bug real na v3.0.2).
+    "  $reg.SetValue('FileSizeLimitInBytes', [int]-1, [Microsoft.Win32.RegistryValueKind]::DWord)",
+    "  $reg.SetValue('SendReceiveTimeoutInSec', [int]3600, [Microsoft.Win32.RegistryValueKind]::DWord)",
+    "  $reg.SetValue('BasicAuthLevel', [int]2, [Microsoft.Win32.RegistryValueKind]::DWord)",
     "  $reg.Close()",
     "  Registra 'Registro ajustado: limite de arquivo pelo Explorador liberado.'",
     "  try { Set-Service WebClient -StartupType Automatic; Restart-Service WebClient -Force; Registra 'Servico WebClient reiniciado.' }",
