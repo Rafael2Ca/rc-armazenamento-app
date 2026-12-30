@@ -1,0 +1,61 @@
+RC Armazenamento v3.0.2 — aplicativo desktop de verdade
+========================================================
+
+Agora é um programa com janela própria: dois cliques no
+RC-Armazenamento.exe e ele abre na janela dele. Nada abre no navegador.
+Não precisa instalar: é um .exe único (portátil). Pode deixar na Área de
+Trabalho ou onde quiser. As contas e ajustes da v2 são reaproveitados
+(mesma pasta de dados), então não precisa conectar tudo de novo.
+
+O QUE MUDOU NA V3.0.2
+- Telegram agora aparece como ILIMITADO de verdade (antes o total
+  somado mostrava 1 TB, que era um teto inventado).
+- Corrigido o botão "Liberar arquivos grandes (admin)": o PowerShell
+  abria e fechava sem liberar. Agora ele pede o aviso de administrador
+  (UAC), mostra o andamento, grava registro e, se der erro, fica aberto
+  mostrando o motivo em vez de fechar mudo.
+
+O QUE MUDOU NA V3.0.1
+- Corrigido: se uma cópia antiga do programa ficou aberta ocupando a
+  porta local, a nova sobe em outra porta sozinha — sem caixa de erro
+  e sem mostrar a interface velha/quebrada da versão anterior.
+- Erros inesperados viram aviso em português, nunca a caixa crua do
+  Electron.
+
+O QUE MUDOU NA V3
+- Janela própria do programa (sem navegador, sem janela preta).
+- Arrastar arquivo ou pasta pra lista usa o caminho real do disco:
+  pasta vai inteira, com subpastas, direto do HD (sem passar pela tela).
+- Botões de selecionar abrem a janela nativa do Windows.
+- Baixar arquivo abre a janela nativa de salvar.
+- Colar (Ctrl+V) funciona normal nos campos, inclusive api_id/api_hash.
+- O resto continua igual: login Telegram por QR Code na tua conta,
+  partes de até 1 GB (arquivo menor vai inteiro, 2 GB divide em 2),
+  fila na ordem da lista, 1 por vez (configurável de 1 a 10 ao mesmo
+  tempo), ícones ⏳ 🔄 ✅ ❌, aba Arquivos por pastas com reproduzir
+  vídeo/áudio/imagem/PDF dentro da janela, baixar, apagar, unidade R:
+  no Explorador e atualização automática via GitHub Releases.
+
+PRIMEIRO USO (se ainda não conectou o Telegram)
+1. my.telegram.org → API development tools → app "RC Armazenamento"
+   → copiar api_id e api_hash.
+2. No programa: Contas → Telegram → colar api_id/api_hash →
+   "Conectar pelo QR Code".
+3. Celular: Telegram → Configurações → Dispositivos → Conectar
+   dispositivo → escanear o QR da janela. Senha em duas etapas se pedir.
+4. Arrasta arquivos pra aba Enviar e clica em Enviar.
+
+ATUALIZAÇÃO AUTOMÁTICA
+O programa confere ao abrir e a cada 6 horas se há versão nova nas
+releases do GitHub (Rafael2Ca/rc-armazenamento-app) e avisa na janela.
+"Atualizar agora" baixa o RC-Armazenamento.exe novo, confere tamanho e
+SHA-256, fecha e reabre na versão nova — igual ao RC Monitor.
+Pra isso funcionar, a release precisa ter o asset RC-Armazenamento.exe.
+
+OBSERVAÇÕES
+- O Windows pode mostrar "O Windows protegeu seu computador" na primeira
+  vez (programa sem assinatura digital): "Mais informações" →
+  "Executar assim mesmo".
+- Fechar a janela encerra o programa e desmonta a unidade R:.
+- Credenciais e sessão do Telegram ficam cifradas neste PC (DPAPI),
+  só o teu usuário do Windows consegue ler.

@@ -1,0 +1,9 @@
+node_modules/
+dist-main/
+dist*/
+*.exe
+*.zip
+.env
+*.enc
+chave.protegida
+registro.log
