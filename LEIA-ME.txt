@@ -1,4 +1,4 @@
-RC Armazenamento v3.0.2 — aplicativo desktop de verdade
+RC Armazenamento v3.0.3 — aplicativo desktop de verdade
 ========================================================
 
 Agora é um programa com janela própria: dois cliques no
@@ -6,6 +6,12 @@ RC-Armazenamento.exe e ele abre na janela dele. Nada abre no navegador.
 Não precisa instalar: é um .exe único (portátil). Pode deixar na Área de
 Trabalho ou onde quiser. As contas e ajustes da v2 são reaproveitados
 (mesma pasta de dados), então não precisa conectar tudo de novo.
+
+O QUE MUDOU NA V3.0.3
+- Corrigido de verdade o botão "Liberar arquivos grandes (admin)": o
+  valor máximo gravado no registro do Windows ia num tipo que o
+  Windows recusava (erro SetValue/RegistryValueKind). Agora grava no
+  tipo certo e libera arquivo de qualquer tamanho pelo Explorador.
 
 O QUE MUDOU NA V3.0.2
 - Telegram agora aparece como ILIMITADO de verdade (antes o total
