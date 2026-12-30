@@ -1,0 +1,45 @@
+{
+  "author": "RC System",
+  "build": {
+    "appId": "br.com.rcsystem.rcarmazenamento",
+    "asar": true,
+    "directories": {
+      "output": "../dist-v3"
+    },
+    "files": [
+      "dist-main/**",
+      "package.json"
+    ],
+    "portable": {
+      "artifactName": "RC-Armazenamento.exe",
+      "requestExecutionLevel": "user"
+    },
+    "productName": "RC Armazenamento",
+    "win": {
+      "artifactName": "RC-Armazenamento.exe",
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "arch": [
+            "x64"
+          ],
+          "target": "portable"
+        }
+      ]
+    }
+  },
+  "description": "RC Armazenamento — aplicativo desktop Windows (janela própria, sem navegador)",
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "license": "UNLICENSED",
+  "main": "dist-main/main.js",
+  "name": "rc-armazenamento",
+  "private": true,
+  "scripts": {
+    "bundle": "esbuild main.js --bundle --platform=node --target=node20 --format=cjs --external:electron --outfile=dist-main/main.js && cp preload.js dist-main/preload.js",
+    "dist:win": "electron-builder --win portable --x64"
+  },
+  "version": "3.0.2"
+}
